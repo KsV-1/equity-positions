@@ -1,0 +1,35 @@
+# Node
+node_modules/
+dist/
+build/
+.angular/
+
+# Angular
+/client/.angular/
+/client/node_modules/
+/client/dist/
+/client/.env
+
+# .NET Core
+/server/bin/
+/server/obj/
+/server/*.db
+/server/**/*.dll
+/server/**/*.dylib
+/server/**/*.so
+/server/EquityPositions.Api/Migrations/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.suo
+*.user
+*.userosscache
+*.sln.iml
+**/bin/Debug/
+**/obj/Debug/
+
+# OS
+Thumbs.db
+.DS_Store

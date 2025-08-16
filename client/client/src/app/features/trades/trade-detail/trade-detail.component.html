@@ -1,0 +1,24 @@
+<h2>{{ tradeId ? 'Edit Trade' : 'Add New Trade' }}</h2>
+
+<form [formGroup]="tradeForm" (ngSubmit)="save()">
+  <label>TradeId:
+  <input formControlName="tradeId" [readonly]="mode === 'edit'" class="readonly-input" />
+</label>
+
+<label>Version:
+  <input formControlName="version" [readonly]="true" class="readonly-input"/>
+</label>
+
+<label>Symbol:
+  <input formControlName="symbol"  class="readonly-input"/>
+</label>
+  <label>Quantity: <input formControlName="quantity" /></label>  
+  <label>Type:
+    <select formControlName="type">
+      <option value="Buy">Buy</option>
+      <option value="Sell">Sell</option>
+    </select>
+  </label>
+  <button type="submit">{{ tradeId ? 'Update' : 'Create' }}</button>
+  <button type="button" (click)="router.navigate(['/trades'])">Cancel</button>
+</form>

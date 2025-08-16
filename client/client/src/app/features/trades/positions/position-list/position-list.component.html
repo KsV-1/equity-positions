@@ -1,0 +1,29 @@
+<h2 class="mat-headline">Positions</h2>
+
+<div class="toolbar">
+  <button mat-raised-button color="primary" (click)="refresh()">
+    <mat-icon>refresh</mat-icon> Refresh
+  </button>
+</div>
+
+<table
+  mat-table
+  [dataSource]="(positions$ | async) ?? []"
+  class="mat-elevation-z8"
+  style="width:auto; table-layout:fixed;"
+>
+  <!-- Symbol -->
+  <ng-container matColumnDef="symbol">
+    <th mat-header-cell *matHeaderCellDef style="width: 60px;">Symbol</th>
+    <td mat-cell *matCellDef="let pos" style="width: 60px;">{{ pos.symbol }}</td>
+  </ng-container>
+
+  <!-- Quantity -->
+  <ng-container matColumnDef="quantity">
+    <th mat-header-cell *matHeaderCellDef class="right-align" style="width: 120px;">Quantity</th>
+    <td mat-cell *matCellDef="let pos" class="right-align" style="width: 120px;">{{ pos.quantity }}</td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

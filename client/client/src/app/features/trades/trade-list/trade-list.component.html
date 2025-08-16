@@ -1,0 +1,69 @@
+<h2 class="mat-headline">Trades</h2>
+
+<div class="toolbar">
+  <button mat-raised-button color="primary" [routerLink]="['/trades/new']">
+    <mat-icon>add</mat-icon> Add Trade
+  </button>
+</div>
+
+<table mat-table [dataSource]="(trades$ | async) ?? []" class="mat-elevation-z8">
+
+  <!-- Trade Id -->
+  <ng-container matColumnDef="tradeId">
+    <th mat-header-cell *matHeaderCellDef> Trade ID </th>
+    <td mat-cell *matCellDef="let trade"> {{ trade.tradeId }} </td>
+  </ng-container>
+
+  <!-- Version -->
+  <ng-container matColumnDef="version">
+    <th mat-header-cell *matHeaderCellDef> Version </th>
+    <td mat-cell *matCellDef="let trade"> {{ trade.version }} </td>
+  </ng-container>
+
+  <!-- Symbol -->
+  <ng-container matColumnDef="symbol">
+    <th mat-header-cell *matHeaderCellDef> Symbol </th>
+    <td mat-cell *matCellDef="let trade"> {{ trade.symbol }} </td>
+  </ng-container>
+
+  <!-- Quantity -->
+  <ng-container matColumnDef="quantity">
+    <th mat-header-cell *matHeaderCellDef> Qty </th>
+    <td mat-cell *matCellDef="let trade"> {{ trade.quantity }} </td>
+  </ng-container>
+
+  <!-- Action -->
+  <ng-container matColumnDef="action">
+    <th mat-header-cell *matHeaderCellDef> Action </th>
+    <td mat-cell *matCellDef="let trade"> {{ trade.action }} </td>
+  </ng-container>
+
+  <!-- Type -->
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef> Type </th>
+    <td mat-cell *matCellDef="let trade"> {{ trade.type }} </td>
+  </ng-container>
+
+  <!-- Buttons -->
+  <ng-container matColumnDef="buttons">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let trade">
+      <button *ngIf="!trade.isDelete"
+              mat-icon-button
+              [routerLink]="['/trades', trade.transactionId]">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button *ngIf="!trade.isDelete"
+              mat-icon-button
+              color="warn"
+              (click)="deleteTrade(trade.transactionId!)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="['tradeId','version','symbol','quantity','action','type','buttons']"></tr>
+  <tr mat-row *matRowDef="let row; columns: ['tradeId','version','symbol','quantity','action','type','buttons'];"
+      [class.deleted-row]="row.isDelete">
+  </tr>
+</table>
