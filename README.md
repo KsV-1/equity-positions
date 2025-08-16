@@ -53,5 +53,5 @@ cd server
 dotnet restore
 dotnet run
 
-Backend runs on http://localhost:5000
+Backend runs on http://localhost:5066
 Frontend runs on http://localhost:4200
